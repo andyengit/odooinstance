@@ -21,15 +21,18 @@ services:
     ports:
       - "${PORT_SERVICE_HOST_ODOO}:${PORT_SERVICE_CONTAINER_ODOO}"
       - "${PORT_SERVICE_HOST_ODOO_XMLRPC}:${PORT_SERVICE_CONTAINER_ODOO_XMLRPC}"
+      - "8072:8072"
     volumes:
       - ./.resources:/home/odoo/.resources
       - ./src:/home/odoo/src
       - odoo-web:/var/lib/odoo
       - odoo_data:/home/odoo/data
+    command: odoo --dev=all
     environment:
       CUSTOM_CONFIG: |-
         [options]
       CUSTOM_REQUIREMTNS: |-
+        pandas;
         # custom pip librearies
       CUSTOM_ENTRYPOINT: |-
         #!/bin/bash
@@ -56,6 +59,7 @@ services:
       LIMIT_TIME_REAL: ${LIMIT_TIME_REAL}
       LOG_LEVEL: info
       CUSTOM_ENABLED: ${CUSTOM_ENABLED}
+      IGNORE_REPO: ${IGNORE_REPO}
     networks:
       clodofy:
 
@@ -66,5 +70,4 @@ volumes:
 
 networks:
   clodofy:
-    external: false
-    name: odoo-${ODOO_VERSION}
+    external: true
